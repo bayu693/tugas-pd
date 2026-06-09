@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOMSKUY 🐱💣</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome-screen" class="screen active">
+  <div class="title-wrap">
+    <div class="title-main">🐱 BOOMSKUY</div>
+    <div class="title-sub">CLIENT-SIDE GAME</div>
+  </div>
+
+  <div class="input-wrap">
+    <div class="input-label">NAMA PEMAIN</div>
+    <input type="text" id="player-name" placeholder="Ketik namamu..." maxlength="16" autocomplete="off">
+    <div id="name-error" style="font-size:8px;color:var(--red);min-height:16px;"></div>
+    <button class="btn btn-primary" onclick="startGame()">▶ MULAI MAIN</button>
+  </div>
+
+  <div class="lb-wrap">
+    <div class="lb-title">🏆 PAPAN SKOR — TOP 5</div>
+    <table class="lb-table">
+      <thead><tr><th>#</th><th>NAMA</th><th>SKOR</th><th>WAKTU</th></tr></thead>
+      <tbody id="lb-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="game-screen" class="screen">
+  <div id="hud">
+    <div class="hud-item">
+      <span class="label">PEMAIN:</span>
+      <span class="val" id="hud-name">-</span>
+    </div>
+    <div class="hud-item">
+      <span class="label">❤️</span>
+      <div class="lives-wrap" id="hud-lives"></div>
+    </div>
+    <div class="hud-item">
+      <span class="label">⭐ SKOR:</span>
+      <span class="val" id="hud-score">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="label">⏱ WAKTU:</span>
+      <span class="val" id="hud-time">0s</span>
+    </div>
+    <div class="hud-item">
+      <span class="label">💣 RADIUS:</span>
+      <span class="val" id="hud-radius">2</span>
+    </div>
+    <button class="btn btn-secondary" onclick="triggerGameOver(true)">KELUAR</button>
+  </div>
+  <div id="game-board"></div>
+  <div class="mobile-controls">
+    <div class="d-pad">
+      <div></div>
+      <button class="d-btn" onpointerdown="mobileMove(0,-1)">▲</button>
+      <div></div>
+      <button class="d-btn" onpointerdown="mobileMove(-1,0)">◀</button>
+      <div></div>
+      <button class="d-btn" onpointerdown="mobileMove(1,0)">▶</button>
+      <div></div>
+      <button class="d-btn" onpointerdown="mobileMove(0,1)">▼</button>
+      <div></div>
+    </div>
+    <button class="bomb-btn" onpointerdown="placeBomb()">💣</button>
+  </div>
+</div>
+
+<!-- GAME OVER SCREEN -->
+<div id="gameover-screen" class="screen">
+  <div class="result-title">GAME OVER</div>
+  <div class="result-sub">LEBIH BERUNTUNG LAIN KALI...</div>
+  <div class="result-score" id="go-score"></div>
+  <button class="btn btn-primary" onclick="goToMenu()">↩ MENU UTAMA</button>
+</div>
+
+<!-- VICTORY SCREEN -->
+<div id="victory-screen" class="screen">
+  <div class="result-title">MENANG! 🎉</div>
+  <div class="result-sub">SEMUA MUSUH DIKALAHKAN!</div>
+  <div class="result-score" id="vc-score"></div>
+  <button class="btn btn-primary" onclick="goToMenu()">↩ MENU UTAMA</button>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
